@@ -1,6 +1,7 @@
 # Logo ideas — Top Notch Tint & Detailing
 
-Three first-draft logo directions for Brandon (built 2026-12-11). Local only, nothing sent or pushed.
+Three first-draft logo directions for Brandon (built 2026-12-11).
+**LIVE 2026-12-11 at https://topnotchlogos.vercel.app** (noindex; repo customleadz-sites/topnotchlogos, the git repo is this folder, Vercel project `topnotchlogos`, push to main deploys; `tools/` and this README are not published). Phone layout checked at 390px.
 The website preview in `design-preview/` was NOT touched; no logo is on the site yet.
 
 - **View them:** double-click `index.html` (the board: each idea on dark, on white, in one color, and in the website menu).
