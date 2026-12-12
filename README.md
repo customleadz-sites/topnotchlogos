@@ -4,6 +4,8 @@ Three first-draft logo directions for Brandon (built 2026-12-11).
 **LIVE 2026-12-11 at https://topnotchlogos.vercel.app** (noindex; repo customleadz-sites/topnotchlogos, the git repo is this folder, Vercel project `topnotchlogos`, push to main deploys; `tools/` and this README are not published). Phone layout checked at 390px.
 The website preview in `design-preview/` was NOT touched; no logo is on the site yet.
 
+**BRANDON PICKED IDEA 1 (Three Bars), 2026-12-12.** Final square (1:1, 2000 x 2000) files are in `final/`: the full logo and the three bars icon, each on dark, on white and on red (PNG + SVG). The six PNGs were copied to his Google Drive at `Brandon Friesen — Website/Photos & Logo/New Logo/`. Rebuild them with `tools/build.py` then `tools/export_final.py`. Not on the website yet; no transparent versions made yet.
+
 - **View them:** double-click `index.html` (the board: each idea on dark, on white, in one color, and in the website menu).
 - **Send to Brandon:** `png/idea-1-three-bars.png`, `idea-2-icon-and-name.png`, `idea-3-round-seal.png` (or `all-three-ideas.png`).
 - **Logo files:** `svg/` (letters are already turned into shapes, so they open anywhere without the fonts).

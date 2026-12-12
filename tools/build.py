@@ -109,7 +109,7 @@ def svg(w, h, body, pad=0):
 RED_DEEP = "#8f1620"   # the darker of the two reds
 
 
-def logo_bars(fg=TEXT, red=RED, red2=RED_DEEP, bar3=None, sub=None, gap=0.0, shadow=0.0):
+def logo_bars(fg=TEXT, red=RED, red2=RED_DEEP, bar3=None, sub=None, gap=0.0, shadow=0.0, icon=False):
     """shadow = how dark the overlap shadow is at its darkest (0 = none)."""
     """gap = space between the bars as a share of one bar (0 = touching)."""
     bar3 = bar3 or fg
@@ -142,6 +142,8 @@ def logo_bars(fg=TEXT, red=RED, red2=RED_DEEP, bar3=None, sub=None, gap=0.0, sha
                      f'<stop offset=".35" stop-color="#000" stop-opacity="{shadow * 0.38:.2f}"/>'
                      f'<stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>'
                      f'<path fill="url(#{gid})" d="{shape}"/>')
+    if icon:      # the three bars alone
+        return w - x0, c, f'<g transform="translate({-x0:.2f} 0)">{bars}</g>'
     ss = 17.5
     sy = row2 + c * 0.36 + cap("Figtree", 600, ss)
     d3, _ = text("Figtree", 600, "TINT & DETAILING", ss, 1, sy, fit=w - 2)
@@ -254,6 +256,25 @@ w, h, b = logo_seal(fg=INK, uid="l")
 files["3-seal-light"] = save("3-round-seal-for-light-backgrounds", w, h, b, 4)
 w, h, b = logo_seal(fg=TEXT, red=TEXT, on_red=GREY, uid="o")
 files["3-seal-one"] = save("3-round-seal-one-color-white", w, h, b, 4)
+
+
+# ---------------------------------------------------------------- final files (Brandon picked idea 1)
+# Six square (1:1) files: the full logo and the three bars icon, each on dark, on white and on red.
+FINAL = OUT / "final"
+FINAL.mkdir(exist_ok=True)
+WHITE = "#ffffff"
+VERSIONS = (("on-dark", GREY, dict(shadow=0.34)),
+            ("on-white", WHITE, dict(fg=INK, shadow=0.34)),
+            ("on-red", RED, dict(fg=TEXT, red=TEXT, red2=TEXT, shadow=0.20)))
+for tag, bg, kw in VERSIONS:
+    for kind, share in (("logo", 0.72), ("icon", 0.58)):
+        w, h, b = logo_bars(icon=(kind == "icon"), **kw)
+        side = w / share
+        ox, oy = (side - w) / 2, (side - h) / 2
+        (FINAL / f"top-notch-{kind}-{tag}.svg").write_text(
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {side:.1f} {side:.1f}" width="2000" height="2000">'
+            f'<rect width="100%" height="100%" fill="{bg}"/>'
+            f'<g transform="translate({ox:.2f} {oy:.2f})">{b}</g></svg>')
 
 
 # ---------------------------------------------------------------- the board
